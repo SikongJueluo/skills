@@ -85,8 +85,8 @@
       "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "8e53b2e142e8cc7499439aed65b42eaa45f0748b6ea6021f4b73af2ebf52c27d",
-          "source_sha256": "f17eacdd2bf787e15549b17674424cc4d8b228db44da95650229e09f3b8a7de5"
+          "output_sha256": "9cb5ad2ae9e5d3708030619e65079642919a2f8bcbc99bfc8b65703fa529abc9",
+          "source_sha256": "e893ce44f325d6eee83f1853a21f315a28e4ab185dbd6e8d4894bfc412c1dae4"
         }
       }
     },
@@ -94,8 +94,8 @@
       "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "88aff0d9181e1e7589f9890cf83b2c17b358892f305ca632f744fd39617d088e",
-          "source_sha256": "809fc0243f9c0ba46fbc265b76c81a3a94681664d5d474ce9d255cc19c962acc"
+          "output_sha256": "9af9bf844b8a937d1555e577a1fd32f90ba51d971e8abc88a3bc424b8f62208f",
+          "source_sha256": "21427139b942b5ddf8beb9c6f2f396647cb63e7445b7a3ff1b8f46b012c634a4"
         }
       }
     },
@@ -103,8 +103,8 @@
       "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "eda78c18cc3728b810501dcf760782a93947ac84a74a413de0c4f9a5810d6299",
-          "source_sha256": "334af40bf97903fb2645ea686b394b38f85e23da7f90f847c3b615678768e5f5"
+          "output_sha256": "9fbf1d41ad8ff4e8aef9ec3a4c4821c216382432dfcaad89dcd2e32d7c7d8bd3",
+          "source_sha256": "f344ddc91b7f7a1b5a71b550dddd286bf9689d5920cc505398d5b5c5ca8b7b12"
         }
       }
     },

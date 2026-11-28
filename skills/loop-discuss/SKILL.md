@@ -1,34 +1,33 @@
 ---
 name: loop-discuss
-description: Cuts a vague idea down to the current minimum closed loop, aligns the endpoint and acceptance, and produces a contract that can be followed as written. Use when starting a new requirement, exploring a feature, or defining the next loop. Covers only this loop; it is not a design review of the final goal. Start implementing only after the user agrees.
-argument-hint: "[idea or requirement]"
+description: Cuts a vague idea down to the current minimum closed loop through multi-turn dialogue, aligning the endpoint, the interface shape, and concrete acceptance cases, and writes it to disk as a closed-loop contract once settled. Use when starting a new requirement, exploring a feature, or defining the next loop.
+argument-hint: "[idea or requirement: describe it in natural language]"
 ---
 
 # loop-discuss
 
 ## Philosophy
 
-The boundary of the endpoint usually hides in the unknown. Trying to reach it in one step and draw the whole circle tends to fall through; drawing one complete small circle at a time looks like the longer road, yet it grounds every step and lights the way to the next circle along the way.
+The edge of the endpoint usually hides in the unknown. Trying to reach it in one step and draw the full circle tends to step into air; drawing one complete small circle at a time looks like the longer road, yet it grounds every step and lights the way to the next loop.
 
-## Content
+## Hard constraints
 
-Our final goal is a big circle, and what the current discussion must decide is the small circle inside it, the minimum closed loop. The big circle points at the final goal and prevents drift; the discussion itself stays on the current small circle: endpoint, boundary, acceptance.
+* **Talk it through before writing anything down**: until the scope, the external interface shape, the concrete acceptance cases, and the key tradeoffs are all confirmed with the user in person, never write the contract file and never ask to start work.
+* **Multi-turn, pausing in stages**: each turn advances only the current focus, then stops for the user right after the draft and the questions. Never run the whole flow in a single turn.
+* **The discussion draft is only material**: a design draft or earlier discussion the user supplies is not a decision. When cutting the minimum closed loop, actively subtract: pick out the non-core mechanisms and propose cutting or deferring them.
+* **Separate defaults from must-discuss**: internal code structure and project convention can be defaulted. The loop's endpoint and its not-doing boundary, the external tool or interface shape, the core tradeoffs, and the concrete test cases are must-discuss items and must not be folded into defaults.
+* **No abstract generalities**: discussing an interface requires real call and return samples; discussing automated acceptance requires concrete `input -> expected assertion` lines, never just "covers the main paths and boundaries".
 
-**When the open questions pile up, the circle was cut too large.** Stop and cut again instead of asking through every question. This is the key difference between this skill and an exhaustive review.
+## Discussion rhythm
 
-At the start, establish the starting point, meaning the current state of the project. Investigate the relevant code, docs, configuration, and current state until a conclusion is possible, then compress them into a few verified facts for the human to check. Do not ask what the current state is.
+1. **Survey and cut the loop**: investigate the code, docs, host capabilities, and current state yourself first; if background research is running, wait for it to come back before replying to the user. The first turn does only three things and then stops: list the verified starting facts, restate the big circle in one sentence and propose a subtracted draft for this loop, and ask about scope and tradeoffs.
+2. **Talk through the interface and acceptance**: once scope is settled, work through the external interface samples, the key design tradeoffs, and the concrete acceptance criteria. For the automatable part, settle test input, assertion, and check command one by one; for the rest, align on reference works, core preferences, and red lines, and judge quickly with a prototype.
+3. **Re-cut and route**: if the current small loop spawns open questions beyond control, the circle was cut too large — stop and propose cutting again. When the user is unfamiliar with a concept, propose `loop-teach` and come back once it lands.
+4. **Freeze and write**: only after every must-discuss item is confirmed without objection, write the contract document and stop; start work only after the user agrees.
 
-Restate the big circle in one sentence and propose the current small circle: what this loop makes work, and what it explicitly does not do. Set defaults for ordinary details by project convention and list them; anything not overruled stands. Raise only the choices that are genuinely hard to redo, and settle acceptance at the same time. Stop once the contract is written; start work only after the user approves.
+## Contract file
 
-The boundary is what is explicitly not done. A negative boundary more reliably prevents an opportunistic extra move during implementation that turns the small circle into the big circle than a positive description does.
-
-Acceptance comes in two kinds. When it can be automated, align on a small and complete test set: one or two main paths plus the most critical boundary, with one check command. When it cannot, align on reference works, core preferences, and red lines, and let the user judge a prototype instead of speaking in generalities or arguing with adjectives and abstract words.
-
-When the user is unfamiliar with a concept, go to `loop-teach` and come back once it lands. Do not expand on it in the discussion.
-
-## Contract template
-
-After alignment, emit one page under `docs/plan`: the final goal is a folder, and the minimum closed loop is a numbered page inside it, for example `docs/plan/20260606-implement-skill-eval-framework/1-initial-dev-environment.md`. Create the directory if it does not exist; if it cannot be created, write the page nearby and state its location in the contract.
+Write to `docs/plan/<date-final-goal>/<index-minimum-closed-loop>.md`, for example `docs/plan/20260606-implement-skill-eval-framework/1-initial-dev-environment.md`. Ignore other planning directories in the repository; create the directory if it does not exist, and if it cannot be created, write nearby and note the path.
 
 Omit sections that do not apply:
 
@@ -36,21 +35,23 @@ Omit sections that do not apply:
 # Loop contract: <task name>
 
 ## Final goal
-<one sentence defining the final goal, only to prevent drift>
+<one sentence anchoring the long-term direction, only to prevent drift>
 
 ## Starting point
-* <verified current state>
+- <verified current state>
 
 ## Minimum closed loop
-* Endpoint: <capability or output once it runs>
-* Boundary: <explicitly excluded extensions>
+- Endpoint: <capability or output once it runs>
+- Boundary: <explicitly excluded or deferred items>
 
-## Implementation and discussion
-* <details set by convention, and what was discussed and decided>
+## Interface and decisions
+- <confirmed interface samples, key tradeoffs, and default decisions>
 
 ## Acceptance
-* Automated: <check command, main paths, critical boundaries>
-* Manual: <reference works, preferences, red lines, how to verify>
+- Automated:
+  - Command: <check command>
+  - Cases: <each input/scenario -> expected assertion>
+- Manual: <reference works, core preferences, red lines, and how to verify>
 
 ## Key path
 1. <core change and its self-check steps>
