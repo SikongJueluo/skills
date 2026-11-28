@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import subprocess
 import sys
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -12,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evals import craft_review  # noqa: E402
 from evals.craft_review import (  # noqa: E402
-    PAIR_HEADING, TEMPLATE_JUDGMENT, prepare, reveal,
+    PAIR_HEADING, TEMPLATE_JUDGMENT, make_server, prepare, reveal,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -109,6 +112,189 @@ def pairs_by_k(mapping):
 
 def side_of(pair, condition):
     return next(side for side in ("A", "B") if pair[side]["condition"] == condition)
+
+
+@contextmanager
+def served(tmp_path, run_id="craft-unit"):
+    """`craft_review.make_server` on port 0 in a thread, yielding `(host, port)`."""
+    server = make_server(run_id, tmp_path, "127.0.0.1", 0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield "127.0.0.1", server.server_port
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def request(host, port, method, path, body=None, headers=None):
+    connection = http.client.HTTPConnection(host, port, timeout=5)
+    try:
+        connection.request(method, path, body=body, headers=headers or {})
+        response = connection.getresponse()
+        return response.status, response.read(), dict(response.getheaders())
+    finally:
+        connection.close()
+
+
+def json_body(payload):
+    return json.dumps(payload).encode(), {"Content-Type": "application/json"}
+
+
+def prepared(tmp_path):
+    build_run(tmp_path)
+    prepare("craft-unit", root=tmp_path)
+    return tmp_path / "craft-unit" / "review"
+
+
+def test_serve_state_parses_the_review_and_hides_the_mapping(tmp_path):
+    review_dir = prepared(tmp_path)
+    private = (review_dir / "mapping.json").read_text(encoding="utf-8")
+    with served(tmp_path) as (host, port):
+        page_status, page, page_headers = request(host, port, "GET", "/")
+        state_status, payload, _ = request(host, port, "GET", "/state")
+    assert page_status == state_status == 200
+    assert page_headers["Content-Type"] == "text/html; charset=utf-8"
+    assert page.decode().startswith("<!doctype html>")
+    assert page_headers["X-Content-Type-Options"] == "nosniff"
+    assert page_headers["Cache-Control"] == "no-store"
+    assert "'none'" in page_headers["Content-Security-Policy"]
+
+    state = json.loads(payload)
+    assert (state["completed"], state["total"]) == (0, 6)
+    assert [pair["k"] for pair in state["pairs"]] == list(range(1, 7))
+    assert all(pair["choice"] is None for pair in state["pairs"])
+    source = (review_dir / "review.md").read_text(encoding="utf-8")
+    for pair in state["pairs"]:
+        assert pair["task"] == PROMPT.format(case=pair["case_id"])
+        assert pair["contract"] == CONTRACT.rstrip("\n")
+        assert pair["A"] == pair["B"] == DIFF.strip("\n")
+        assert pair["A"] in source
+
+    for body in (page.decode(), payload.decode()):
+        for leaked in ('"condition"', '"gate"', '"cell"', '"mapping"', '"protocol_digest"',
+                       '"model_id"', "case1-r1-none", "case1-r1-en", "mapping.json",
+                       json.dumps(private, ensure_ascii=False)):
+            assert leaked not in body
+
+
+def test_serve_cannot_read_the_mapping_or_unknown_paths(tmp_path):
+    prepared(tmp_path)
+    with served(tmp_path) as (host, port):
+        for path in ("/mapping.json", "/review/mapping.json", "/review.md",
+                     "/case1-r1-none/changes.diff", "/../mapping.json"):
+            status, body, _ = request(host, port, "GET", path)
+            assert status == 404, path
+            assert b"mapping" not in body
+
+
+def test_judge_writes_the_line_and_reveal_then_works_end_to_end(tmp_path):
+    review_dir = prepared(tmp_path)
+    with served(tmp_path) as (host, port):
+        for k in range(1, 7):
+            body, headers = json_body({"k": k, "choice": "A", "reason": "更直接\n也很干净"})
+            status, payload, _ = request(host, port, "POST", "/judge", body, headers)
+            assert status == 200, payload
+            assert json.loads(payload)["completed"] == k
+        state = json.loads(request(host, port, "GET", "/state")[1])
+    assert state["completed"] == 6
+    assert all(pair["choice"] == "A" for pair in state["pairs"])
+    assert all(pair["reason"] == "更直接 也很干净" for pair in state["pairs"])
+
+    text = (review_dir / "review.md").read_text(encoding="utf-8")
+    lines = text.splitlines()
+    assert [line for line in lines if line.startswith("判断：")].count(TEMPLATE_JUDGMENT) == 0
+    assert [line for line in lines if line.startswith("判断：")] == \
+        [judgment("A", "更直接 也很干净")] * 6
+    summary = reveal("craft-unit", root=tmp_path)
+    assert len(summary["judgments"]) == 6
+    assert all(entry["choice"] == "A" for entry in summary["judgments"])
+    assert summary["human"]["ties"] == 0
+
+
+def test_changing_a_judgment_overwrites_its_line(tmp_path):
+    review_dir = prepared(tmp_path)
+    with served(tmp_path) as (host, port):
+        body, headers = json_body({"k": 3, "choice": "A", "reason": "先这样"})
+        assert request(host, port, "POST", "/judge", body, headers)[0] == 200
+        body, headers = json_body({"k": 3, "choice": "平", "reason": "再看一遍"})
+        status, payload, _ = request(host, port, "POST", "/judge", body, headers)
+    assert status == 200
+    assert json.loads(payload)["completed"] == 1
+
+    text = (review_dir / "review.md").read_text(encoding="utf-8")
+    assert text.count(judgment("平", "再看一遍")) == 1
+    assert judgment("A", "先这样") not in text
+    assert len([line for line in text.splitlines() if line.startswith("判断：")]) == 6
+    assert sorted(int(k) for k, _, _ in PAIR_HEADING.findall(text)) == list(range(1, 7))
+
+
+def test_serve_refuses_foreign_host_and_origin(tmp_path):
+    prepared(tmp_path)
+    with served(tmp_path) as (host, port):
+        good = f"{host}:{port}"
+        assert request(host, port, "GET", "/", headers={"Host": good})[0] == 200
+        assert request(host, port, "GET", "/", headers={"Host": f"{host}:{port + 1}"})[0] == 403
+        assert request(host, port, "GET", "/", headers={"Host": "example.test"})[0] == 403
+        body, headers = json_body({"k": 1, "choice": "A"})
+        assert request(host, port, "POST", "/judge", body, headers | {"Host": "evil.test"})[0] == 403
+        assert request(host, port, "GET", "/state",
+                       headers={"Origin": "http://evil.test"})[0] == 403
+        assert request(host, port, "POST", "/judge", body,
+                       {"Content-Type": "application/json", "Origin": "http://evil.test"})[0] == 403
+        assert request(host, port, "GET", "/state",
+                       headers={"Origin": f"http://{good}"})[0] == 200
+    assert TEMPLATE_JUDGMENT in (tmp_path / "craft-unit/review/review.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("problem", ["choice", "k", "k-type", "reason", "content-type",
+                                     "oversize", "empty-body", "not-json"])
+def test_serve_rejects_bad_judgments_with_400(tmp_path, problem):
+    review_dir = prepared(tmp_path)
+    before = (review_dir / "review.md").read_text(encoding="utf-8")
+    payload = {"k": 1, "choice": "A", "reason": ""}
+    body, headers = json_body(payload)
+    if problem == "choice":
+        body, headers = json_body(payload | {"choice": "C"})
+    elif problem == "k":
+        body, headers = json_body(payload | {"k": 7})
+    elif problem == "k-type":
+        body, headers = json_body(payload | {"k": "1"})
+    elif problem == "reason":
+        body, headers = json_body(payload | {"reason": "x" * 2001})
+    elif problem == "content-type":
+        headers = {"Content-Type": "text/plain"}
+    elif problem == "oversize":
+        body = b'{"k":1,"choice":"A","reason":"' + b"x" * 17000 + b'"}'
+    elif problem == "empty-body":
+        body = b""
+    else:
+        body, headers = b"not json", {"Content-Type": "application/json"}
+    with served(tmp_path) as (host, port):
+        status, response, _ = request(host, port, "POST", "/judge", body, headers)
+    assert status == 400, problem
+    assert "error" in json.loads(response)
+    assert (review_dir / "review.md").read_text(encoding="utf-8") == before
+
+
+def test_cli_serve_prints_the_url_and_exits_cleanly(tmp_path):
+    build_run(tmp_path)
+    prepare("craft-unit", root=tmp_path)
+    server = make_server("craft-unit", tmp_path, "127.0.0.1", 0)
+    port = server.server_port
+    server.server_close()
+    process = subprocess.Popen(
+        [sys.executable, "-m", "evals.craft_review", "serve", "--run-id", "craft-unit",
+         "--root", str(tmp_path), "--port", str(port)],
+        cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        line = process.stdout.readline().strip()
+        assert line == f"Review: http://127.0.0.1:{port}"
+        assert request("127.0.0.1", port, "GET", "/state")[0] == 200
+    finally:
+        process.terminate()
+        process.communicate(timeout=10)
 
 
 def test_prepare_writes_a_blind_six_pair_review_and_a_private_mapping(tmp_path):

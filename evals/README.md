@@ -267,12 +267,19 @@ assertions; the score is that gate, never a style grade. Each cell writes
 `evals/.cache/craft/<run_id>/case<N>-r<k>-<arm>/`.
 
 After all twelve cells exist, build the blind review, fill in every `判断：` line
-of `review.md` (A, B or 平, plus a reason), then reveal:
+of `review.md` (A, B or 平, plus a reason) — by hand or in a browser via `serve` —
+then reveal:
 
 ```bash
 uv run --locked python -m evals.craft_review prepare --run-id craft-01
+uv run --locked python -m evals.craft_review serve --run-id craft-01 --host 100.65.129.115 --port 8078
 uv run --locked python -m evals.craft_review reveal --run-id craft-01
 ```
+
+`serve` binds `--host` (default loopback) and accepts only that `Host`/`Origin`
+pair, so a reviewer on the tailnet can open `http://100.65.129.115:8078`; it
+shows the same blind pairs, writes only the `判断：` lines, and never reads
+`mapping.json`. Changing a pick overwrites its line.
 
 `review.md` shows each pair's task, contract and two anonymous diffs; the arm
 mapping and gates stay in `mapping.json`. Do not open `mapping.json`, `checks.json`
