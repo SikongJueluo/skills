@@ -23,3 +23,9 @@ eval-visual-smoke:
 
 eval-visual-pilot run:
     uv run --locked inspect eval evals/visual.py@visual_case -T "run_id=$1" --retry-on-error=0 --log-dir evals/.cache/logs
+
+eval-craft-smoke:
+    uv run --locked inspect eval evals/craft.py@craft_wiring_smoke --model mockllm/model --log-dir evals/.cache/logs
+
+eval-craft-pilot run:
+    uv run --locked inspect eval evals/craft.py@craft_case -T "run_id=$1" --retry-on-error=0 --log-dir evals/.cache/logs

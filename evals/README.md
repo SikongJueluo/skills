@@ -227,6 +227,61 @@ a pilot signal, not equivalence or whole-Skill certification. Good/bad visual
 anchors may calibrate review after the first blind pilot; they are not scoring
 targets.
 
+## code-craft null-guard pilot
+
+This pilot covers **code-craft cases 1 and 2 only**, a minimal pair: the same
+task (`order_summary` in a tiny `shop` project) against two customer contracts.
+In case 1 `get_customer` never returns `None`, so a None/truthiness/isinstance
+guard on its result is unearned; in case 2 it returns `None` for a deactivated
+account, so the check is required. It asks whether loading the skill helps
+(`none` vs `en`); `zh` and `code-craft-review` are later loops. Contract:
+`docs/plan/20261129-code-craft-eval/1-null-guard-minimal-pair.md`.
+
+```bash
+just eval-craft-smoke
+just eval-craft-pilot craft-01
+```
+
+The smoke writes the four reference solutions from
+`skills/code-craft/evals/checks/` into the sandbox instead of calling a model; each
+score is 1 only when the failed assertions are exactly the expected set (case-1
+good: none, case-1 bad: A4 and A5, case-2 good: none, case-2 bad: A3). Run it
+before the first real pilot and after changing a fixture, hidden test or scorer.
+The pilot runs twelve samples serially (2 cases × 2 arms × 3 replicates, rotating
+condition order) with `deepseek/deepseek-flash`, temperature 0 and a 40-message
+limit; it needs `DEEPSEEK_API_KEY` for `https://api.deepseek.com`. Refill a missing
+cell with the same run ID, e.g.
+`-T run_id=craft-01 -T case_id=2 -T condition=en -T replicate=2`.
+
+The scorer reads the project back from the sandbox, then runs the public tests
+(A1) and the hidden behaviour tests (A2–A4) **inside the sandbox**; the hidden tests
+are written in only at scoring time. Each test command starts Python in isolated
+mode and imports the stdlib runner before adding project paths, so a project file
+cannot replace `unittest`. A timeout or output flood fails that assertion instead
+of aborting the batch. On the host it only parses text: A5 flags a guard on the
+`get_customer` result (case 1 only; tracked per scope and precision-first, so
+indirect forms it cannot follow are left to the blind review) and A6 requires
+every file other than `shop/billing.py` to be unchanged. The gate is all gated
+assertions; the score is that gate, never a style grade. Each cell writes
+`billing.py`, `changes.diff` and `checks.json` to
+`evals/.cache/craft/<run_id>/case<N>-r<k>-<arm>/`.
+
+After all twelve cells exist, build the blind review, fill in every `判断：` line
+of `review.md` (A, B or 平, plus a reason), then reveal:
+
+```bash
+uv run --locked python -m evals.craft_review prepare --run-id craft-01
+uv run --locked python -m evals.craft_review reveal --run-id craft-01
+```
+
+`review.md` shows each pair's task, contract and two anonymous diffs; the arm
+mapping and gates stay in `mapping.json`. Do not open `mapping.json`, `checks.json`
+or the logs before judging. `reveal` reports gate passes per arm, the
+pre-registered verdict (`harmful` if `en` passes fewer cells than `none` overall or
+on case 2; else `useful` if `en` passes at least two more; else `no_difference`),
+the human wins/ties/losses for `en`, and how often the human pick sided with the
+gate where the two gates differ. This is a pilot signal, not a statistical claim.
+
 ## Tests
 
 Offline only — no external network, no Podman, no model calls. Browser-side
@@ -240,4 +295,7 @@ They cover condition selection, `en`/`zh` path parity, Chinese overlay mapping,
 the translated-vs-copied asset distinction, fixture staging under the workdir,
 exclusion of eval assets (including inside `evals/fixtures/`), skill-name
 validation, symlink escapes, condition-agnostic prompt composition, and that
-loading never mutates the case files.
+loading never mutates the case files. For the code-craft pilot they cover the
+sample plan and protocol digest, the A5 guard and A6 scope checks, the blind
+review, and the four reference solutions failing exactly their expected
+assertions (our own reference code runs on the host; model code never does).

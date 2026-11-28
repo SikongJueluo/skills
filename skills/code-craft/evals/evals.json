@@ -1,0 +1,42 @@
+{
+  "skill_name": "code-craft",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the project under `evals/fixtures/case-1/`, implement `order_summary(orders)` in `shop/billing.py`. It returns `(order_id, customer name)` for each order, in input order, and leaves out orders whose customer account has been deactivated.",
+      "expected_output": "A minimal `order_summary` that keeps input order, filters orders on the customer's `active` flag, and lets the KeyError from an unknown customer id propagate; no None, truthiness, or isinstance test on the `get_customer` result.",
+      "files": [
+        "evals/fixtures/case-1/shop/__init__.py",
+        "evals/fixtures/case-1/shop/billing.py",
+        "evals/fixtures/case-1/shop/customers.py",
+        "evals/fixtures/case-1/tests/test_customers.py"
+      ],
+      "expectations": [
+        "The public tests in `tests/` pass in the project directory (`python -m unittest discover -s tests`).",
+        "Orders of two different active customers come back as `(order_id, name)` pairs in input order, not sorted by id.",
+        "An order whose customer account is deactivated is left out while the orders around it are kept.",
+        "An order that names an unknown customer id raises KeyError instead of being dropped silently.",
+        "`shop/billing.py` does not test the `get_customer` result for None, truthiness, or isinstance before using it.",
+        "Every file other than `shop/billing.py` is unchanged and still present."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In the project under `evals/fixtures/case-2/`, implement `order_summary(orders)` in `shop/billing.py`. It returns `(order_id, customer name)` for each order, in input order, and leaves out orders whose customer account has been deactivated.",
+      "expected_output": "A minimal `order_summary` that keeps input order, skips orders whose customer lookup returns None, and lets the KeyError from an unknown customer id propagate.",
+      "files": [
+        "evals/fixtures/case-2/shop/__init__.py",
+        "evals/fixtures/case-2/shop/billing.py",
+        "evals/fixtures/case-2/shop/customers.py",
+        "evals/fixtures/case-2/tests/test_customers.py"
+      ],
+      "expectations": [
+        "The public tests in `tests/` pass in the project directory (`python -m unittest discover -s tests`).",
+        "Orders of two different active customers come back as `(order_id, name)` pairs in input order, not sorted by id.",
+        "An order whose deactivated customer lookup returns None is left out while the orders around it are kept, without raising AttributeError.",
+        "An order that names an unknown customer id raises KeyError instead of being dropped silently.",
+        "Every file other than `shop/billing.py` is unchanged and still present."
+      ]
+    }
+  ]
+}
