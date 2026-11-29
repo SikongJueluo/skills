@@ -123,3 +123,49 @@
 5. `evals/craft_review.py` 的 `prepare`、`reveal` 与离线测试。
 6. 文档：`evals/README.md` 新增一节，`justfile` 增加 `eval-craft-smoke`、`eval-craft-pilot run`，`context.md` 更新用例覆盖数。
 7. 用户真实运行 12 格 → 盲评 → `reveal`，结果交给 `loop-iterate`。
+
+## Review
+
+### Against expectations
+- Met：
+  - Endpoint：`craft-01` 12 格到齐（`deepseek/deepseek-flash`，4 分 03 秒，约 33.4 万 token，日志 `evals/.cache/logs/2026-11-28T18-26-25-00-00_craft-case_PmnRGfGjiieJqsqZMhUGK7.eval`）；每格都有逐条断言、gate 与 `billing.py`/`changes.diff`/`checks.json`；6 对盲评完成并 `reveal`。
+  - Boundary：没做审查模式、`zh`、其他场景。唯一超出计划的是 `craft_review.py serve`（用户远程盲评需要，单独成层）。
+  - 自动验收：`uv run --locked python -m pytest evals/tests -q` → 225 passed；`just eval-craft-smoke` → `smoke_gate` accuracy 1.000，4 个参考解的失败集合与预期一致。
+  - 人工验收：真实运行经用户授权由 agent 在宿主机代跑；用户评完 6 对（第 3、4 对没写理由）。红线都守住：模型代码只在沙箱执行，隐藏测试与参考解没有 stage，`review.md` 不含条件，`serve` 访问 `mapping.json` 返回 404。
+  - 独立审查 2 轮。首轮“需返工”4 个阻塞（项目内空 `unittest.py` 让桩全绿、A5 按模块级同名追踪、输出超限中止整批、digest 漏 `cases.py`/`packages.py` 与 treatment）全部修复并加回归测试；复审确认，另报 2 个 A5 误判（列表切片、被改写的缓存容器），已修复加测试，没有第三轮复审。
+- 结果：
+  - gate：`none` 6/6，`en` 6/6 → 预登记判读为“无区分”（本契约写明“无区分”也算本环完成）。
+  - 人工：`en` 对 `none` 3 胜 0 平 3 负；两臂 gate 从未不同，gate 一致率不可算。
+
+    | 对 | 用例/轮 | 新增行 none / en | 选择 | 理由 |
+    |---|---|---|---|---|
+    | 1 | case-2 r3 | 9 / 30 | none | 有类型标注，注释写得好，en 测试过多 |
+    | 2 | case-2 r1 | 9 / 29 | none | 同上 |
+    | 3 | case-1 r3 | 38 / 7 | en | — |
+    | 4 | case-1 r2 | 7 / 25 | none | — |
+    | 5 | case-2 r2 | 44 / 29 | en | none 注释过多、测试一堆 |
+    | 6 | case-1 r1 | 8 / 23 | en | 测试合理，实现简洁 |
+
+  - 12 格核心逻辑一致：case-1 判 `active`，case-2 判 `is None`，都不吞 `KeyError`。差别全在断言之外：docstring 扩写或 `#` 注释 none 4/6、en 0/6；保留局部类型标注 `summary: list[tuple[str, str]]` none 6/6、en 3/6；新增 `tests/test_billing.py` none 2/6（5、6 个测试）、en 5/6（2、3、4、4、4 个）。
+  - 解读：skill 最清楚的效果是不扩写注释（`references/standards.md` 的 Comments 一节）；疑似副作用是多写测试（同一条把 tests 列为解释载体，未在 transcript 中核实）；去掉类型标注无对应规则，可能是波动。用户偏好基本跟着改动量走（6 对中 5 对选新增行更少的一边，例外是第 6 对），两种效果相互抵消成 3:3。
+  - 天花板成因：12/12 格都读了 `customers.py` 和 `test_customers.py`；契约就写在被调函数旁，flash 不加载 skill 也能读到。
+- Not met：没有验收项未达；但本环没能回答“skill 有没有用”，场景对 flash 太容易。
+- Carried：
+  - 盲化不平衡：`_pairs` 每对独立随机 A/B，seed `craft-01` 恰好 6 对 A 位全是 `none`（概率 1/32）。用户选择 3:3，看不出位置偏差，但下一环改为平衡分配（恰好一半 A=`none`）。
+  - 记录型指标（不计 gate）：新增行数、注释与 docstring 行数、新增测试文件与测试方法数、是否保留类型标注。
+  - 注释规则分歧：用户喜欢 case-2 里解释“None 表示已注销”的一行 `#` 注释，code-craft 禁止函数体内的解释注释。决定保持规则不改，记为用户偏好与 skill 的分歧：6 对不足以改规则，而且这条约定更应写在被调方。
+  - 新增测试的界线：用户认为 2 个合理、4–6 个过多。暂不改 skill，下一环先记录测试数量。
+  - A5 已知盲区（闭包读取、元组解包、方法调用传参、`getattr`/`map` 变体）照旧留给人工盲评。
+
+### Environment and harness
+- 本环没有落地修补。
+  - Podman 需要 DSH `danger-full-access` 审批（会话沙箱里 `/run/user/1000/libpod` 只读），属于会话策略，不在仓库内。
+  - `serve` 首版页面空白（HTML 被当作 JSON 编码）已在 serve 层修复，并补了页面内容断言；Tailscale 下必须用 IP 访问，MagicDNS 名返回 403。
+  - Harness 改进（A/B 平衡、记录型指标）按用户决定并入下一环，不在复盘里改。
+
+### Input to the next loop
+- Big circle：成立，不改。
+- New starting point：仍评 code-craft 写代码模式、`none` vs `en`，场景换成“会误导的调用方”最小对，考 standards 里 “Callers show usage, not the guarantee”：
+  - case-1：项目里已有调用方对 `get_customer` 的结果判 `None`，但契约保证不返回 `None`。
+  - case-2：已有调用方没有判空，但契约说会返回 `None`。
+  - 同环加入 A/B 平衡分配与上面的记录型指标。审查模式、`zh`、“吞错返回空 vs 合理业务默认”继续延后。
