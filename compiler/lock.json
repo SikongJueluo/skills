@@ -85,8 +85,8 @@
       "generator": "deepseek-v4.1-flash baseline; claude-opus-5-5 revised root Skill",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "77ecf6fae0937e03508b42f513586fd303e1f33a71190a8cc0ac8f9a11a02aea",
-          "source_sha256": "6a770750b400ee824fe5aca72b9a98e5c0b7ceaefd104276653cada33e22eaae"
+          "output_sha256": "e4991b995e0c1f2037b2da16008ba1b065fe83193b4aa35e63f53892d03d2c57",
+          "source_sha256": "7b5b61ab18e8ebe6fc15b12c6adf23d13980b2a40d7aa9740d21d78fa5a71175"
         }
       }
     },
