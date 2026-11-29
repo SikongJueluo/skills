@@ -17,7 +17,7 @@ Check the real output against the previous loop's contract, fix the exposed envi
 
 ## Review rhythm
 
-1. **Gather evidence and present**: read the previous contract, the actual code changes, test results, and execution records. The first turn lists the item-by-item facts, the manual acceptance items awaiting the user, and the environment or harness friction found along with repair proposals, then stops for the reply.
+1. **Gather evidence and present**: read the previous contract, the actual code changes, test results, the independent review record, and the execution process. The first turn lists the item-by-item facts, the independent review rounds and verdict, the manual acceptance items awaiting the user, and the environment or harness friction found along with repair proposals, then stops for the reply. If no independent review was run or it took more than 3 rounds, flag that explicitly as a signal of a process problem or a loop cut too large.
 2. **Align decisions**: confirm with the user which items count as not met or carried debt, which environment repairs land now, and whether new facts require revising the big circle.
 3. **Write and hand off**: after the user decides, execute the approved environment repairs first, then append the review to the end of the previous contract page, and finally ask whether to move into `loop-discuss` for the next loop.
 

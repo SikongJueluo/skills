@@ -82,20 +82,20 @@
       }
     },
     "loop-discuss": {
-      "generator": "deepseek-v4.1-flash",
+      "generator": "deepseek-v4.1-flash baseline; claude-opus-5-5 revised root Skill",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "9cb5ad2ae9e5d3708030619e65079642919a2f8bcbc99bfc8b65703fa529abc9",
-          "source_sha256": "e893ce44f325d6eee83f1853a21f315a28e4ab185dbd6e8d4894bfc412c1dae4"
+          "output_sha256": "77ecf6fae0937e03508b42f513586fd303e1f33a71190a8cc0ac8f9a11a02aea",
+          "source_sha256": "6a770750b400ee824fe5aca72b9a98e5c0b7ceaefd104276653cada33e22eaae"
         }
       }
     },
     "loop-iterate": {
-      "generator": "deepseek-v4.1-flash",
+      "generator": "deepseek-v4.1-flash baseline; claude-opus-5-5 revised root Skill",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "9af9bf844b8a937d1555e577a1fd32f90ba51d971e8abc88a3bc424b8f62208f",
-          "source_sha256": "21427139b942b5ddf8beb9c6f2f396647cb63e7445b7a3ff1b8f46b012c634a4"
+          "output_sha256": "d82b0774125b685c2cbed5fc1ff456af23a54f82b9a00c54002227a0707ea0b3",
+          "source_sha256": "a34535826f6b4c6ffac6d418cc0cba8ea665b6d40537bb45a5fcfc7f913eb41f"
         }
       }
     },
