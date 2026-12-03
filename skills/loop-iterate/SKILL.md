@@ -23,7 +23,7 @@ Check the real output against the previous loop's contract, fix the exposed envi
 
 ## Review template
 
-Append the review to the end of the previous contract page `docs/plan/<date-final-goal>/<index-minimum-closed-loop>.md`; do not create a separate document. Leave the contract body untouched. An acceptance criterion found wrong in hindsight is recorded in the review, not edited back, or the next loop loses its baseline.
+Append the review to the end of the previous contract page `docs/plans/<date-final-goal>/<index-minimum-closed-loop>.md`; do not create a separate document. Leave the contract body untouched. An acceptance criterion found wrong in hindsight is recorded in the review, not edited back, or the next loop loses its baseline.
 
 Omit sections that do not apply:
 

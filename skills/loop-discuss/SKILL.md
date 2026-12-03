@@ -32,7 +32,7 @@ The edge of the endpoint usually hides in the unknown. Trying to reach it in one
 
 ## Contract file
 
-Write to `docs/plan/<date-final-goal>/<index-minimum-closed-loop>.md`, for example `docs/plan/20260606-implement-skill-eval-framework/1-initial-dev-environment.md`. Ignore other planning directories in the repository; create the directory if it does not exist, and if it cannot be created, write nearby and note the path.
+Write to `docs/plans/<date-final-goal>/<index-minimum-closed-loop>.md`, for example `docs/plans/20260606-implement-skill-eval-framework/1-initial-dev-environment.md`. Ignore other planning directories in the repository; create the directory if it does not exist, and if it cannot be created, write nearby and note the path.
 
 Omit sections that do not apply, but the wrap-up and review must stay:
 
