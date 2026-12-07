@@ -16,6 +16,8 @@ Editing an existing layer. jj snapshots the working copy into `@` before every c
 * **Read-only confirmation first**: before touching anything, use one log command to see whether the target is empty and whether it is described.
 * Always pass `--no-pager` and `--color=never` so output cannot hang or become unreadable.
 
+* **Stay non-interactive**: batch rewrites (`jj squash`, `jj describe`) open a description editor, and with `EDITOR` set to vim the command hangs. Use `--use-destination-message` to keep the destination's description and then `jj describe --stdin` for the merged one, or set `JJ_EDITOR=true`.
+* **Return to the tip**: after `jj edit <layer>`, run `jj new <former tip>`; a `jj new` made mid-chain creates a sibling branch and loses the commits above it.
 ## The snapshot trap
 
 `jj edit <ancestor>` does two things: it snapshots the entire current `@`, then switches to the target layer. If the disk holds unignored files at that moment (downloaded assets, build output, scratch scripts), they enter the **target layer**, and then:

@@ -16,6 +16,8 @@ allowed-tools: Bash(jj *), Bash(git check-ignore *)
 * **先只读确认，再动手**：改动前用一条日志命令看清目标层是否为空、是否已描述。
 * 始终传 `--no-pager` 和 `--color=never`，避免输出挂住或无法阅读。
 
+* **非交互**：批量改写（`jj squash`、`jj describe`）会拉起描述编辑器，`EDITOR` 指向 vim 时整条命令挂住。用 `--use-destination-message` 保留目标描述、再单独 `jj describe --stdin` 写合并后的描述；或设 `JJ_EDITOR=true`。
+* **改完回到顶端**：`jj edit <层>` 之后必须 `jj new <原顶端>`；停在链中间再 `jj new` 会造出兄弟分叉，上面所有提交流失。
 ## 快照陷阱
 
 `jj edit <祖先>` 实际做两件事：把当前 `@` 的全部内容快照下来，然后切到目标层。若彼时磁盘上有未被忽略的文件（下载的资产、构建产物、临时脚本），它们会进入**目标层**，而且：

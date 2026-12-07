@@ -22,6 +22,7 @@ The edge of the endpoint usually hides in the unknown. Trying to reach it in one
 * **Talk it through before writing anything down**: until the user has directly confirmed every focus above, never write the contract file and never ask to start work.
 * **The discussion draft is only material**: earlier discussions or design drafts are not decisions. When cutting the minimum closed loop, actively subtract: pick out the non-core mechanisms and propose cutting or deferring them.
 
+* **Measure before pinning a number**: when Acceptance pins a threshold or expected value, run a throwaway probe first and fill in the measured number; if it cannot be measured yet, write an explicit placeholder instead of guessing. A guessed bound can be physically unreachable and costs a rework round.
 ## Pacing
 
 1. **Survey first, but report only key facts**: investigate the code, docs, and host capabilities yourself; if background research is running, wait for it to come back before replying. Do not paste the full research report to the user. Distill only the **2 to 3 key facts that affect decisions**, and alongside them give the big circle in one sentence, a subtracted draft for this loop, and the **irreversible decision** that must be settled first, then stop.
@@ -54,13 +55,13 @@ Omit sections that do not apply, but the wrap-up and review must stay:
 
 ## Acceptance
 - Automated:
-  - Command: <check command>
+  - Command: <check command; include the repository-wide typecheck and lint — e.g. `pnpm typecheck` and `npx oxlint` — not only package-scoped ones>
   - Cases: <each input or scenario → expected assertion>
 - Manual: <reference works, core preferences, red lines, and how to verify>
 
 ## Key path
 1. <core change and its self-check steps>
-2. Independent review: once the implementation and the automated acceptance pass, start an independent sub-agent that took no part in writing it to review the code and tests against this contract; on blocking issues, fix them and review again until it passes, at most 3 rounds. If it has not converged after 3 rounds, stop immediately and report instead of forcing further changes.
+2. Independent review: once the implementation and the automated acceptance pass, start an independent sub-agent that took no part in writing it to review the code and tests against this contract; on blocking issues, fix them and review again until it passes, at most 3 rounds. Record the exact change/commit id under review and freeze that layer until the verdict lands — rewriting the layer under an in-flight review invalidates it. If it has not converged after 3 rounds, stop immediately and report instead of forcing further changes.
 3. Hand off to the loop review: once the independent review passes and the manual acceptance items are handed to the user to confirm, proactively prompt moving into `loop-iterate`.
 ```
 
