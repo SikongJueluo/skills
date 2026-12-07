@@ -81,6 +81,15 @@
         }
       }
     },
+    "jj-layer-edit": {
+      "generator": "deepseek-v4.1-flash",
+      "translations": {
+        "SKILL.md": {
+          "output_sha256": "6bb73106711533691caf0accf7d5e1a732a5bb65f711a5b04227eb2ca8a7e70f",
+          "source_sha256": "f4f6ac4e72f640eb7f2796622d3828f36d8c710b734361363092cd9ee6e1229e"
+        }
+      }
+    },
     "loop-discuss": {
       "generator": "deepseek-v4.1-flash baseline; claude-opus-5-5 revised root Skill",
       "translations": {
