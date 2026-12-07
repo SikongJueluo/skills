@@ -18,6 +18,9 @@ allowed-tools: Bash(jj *), Bash(git check-ignore *)
 
 * **非交互**：批量改写（`jj squash`、`jj describe`）会拉起描述编辑器，`EDITOR` 指向 vim 时整条命令挂住。用 `--use-destination-message` 保留目标描述、再单独 `jj describe --stdin` 写合并后的描述；或设 `JJ_EDITOR=true`。
 * **改完回到顶端**：`jj edit <层>` 之后必须 `jj new <原顶端>`；停在链中间再 `jj new` 会造出兄弟分叉，上面所有提交流失。
+* **新文件先开层**：动手加新文件前先 `jj new`；当前 `@` 已经描述过时直接写文件，会把新东西叠进那一层。`jj describe` 只改描述、不隔离内容——叠错了就 `mv` 出文件、恢复描述、再 `jj new` 放回来。
+* **收尾看空层**：`jj squash`、`jj abandon`、`jj describe` 之后跑一次 `jj log`，确认没有多余的空提交；空层会随推送进入历史。
+* **describe 之后立刻开新层**：改完一层就 `jj describe`，紧接着 `jj new`；在已描述的 `@` 上继续写文件，会把下一件事叠进已记录的那一层——`jj describe` 只改文字，不隔离内容。本轮因为这步漏了，复盘和 AGENTS.md 混进同一个提交两次。
 ## 快照陷阱
 
 `jj edit <祖先>` 实际做两件事：把当前 `@` 的全部内容快照下来，然后切到目标层。若彼时磁盘上有未被忽略的文件（下载的资产、构建产物、临时脚本），它们会进入**目标层**，而且：

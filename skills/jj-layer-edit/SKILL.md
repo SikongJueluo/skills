@@ -18,6 +18,9 @@ Editing an existing layer. jj snapshots the working copy into `@` before every c
 
 * **Stay non-interactive**: batch rewrites (`jj squash`, `jj describe`) open a description editor, and with `EDITOR` set to vim the command hangs. Use `--use-destination-message` to keep the destination's description and then `jj describe --stdin` for the merged one, or set `JJ_EDITOR=true`.
 * **Return to the tip**: after `jj edit <layer>`, run `jj new <former tip>`; a `jj new` made mid-chain creates a sibling branch and loses the commits above it.
+* **Open a layer before adding files**: run `jj new` first; writing into an already-described `@` stacks the new work onto that layer. `jj describe` only changes text and never separates content — if you stacked by mistake, move the files out, restore the description, then `jj new` and move them back.
+* **Check for empty layers at the end**: after `jj squash`, `jj abandon`, or `jj describe`, run `jj log` and confirm no stray empty commits remain; empty layers travel into history with the push.
+* **Open a new layer right after describing**: run `jj describe` and then `jj new` immediately; writing more into an already-described `@` folds the next piece of work into that recorded layer — `jj describe` changes text only and never separates content. Skipping this step mixed a review record and a policy edit into one commit twice in one session.
 ## The snapshot trap
 
 `jj edit <ancestor>` does two things: it snapshots the entire current `@`, then switches to the target layer. If the disk holds unignored files at that moment (downloaded assets, build output, scratch scripts), they enter the **target layer**, and then:

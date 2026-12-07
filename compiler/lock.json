@@ -85,17 +85,17 @@
       "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "f98aa4f06e0be15dd6ea30d43293b25b47b7154e54438cf079bf2f5c02cefd98",
-          "source_sha256": "e366ca0e58b82ee41880c788169d3568fd2853388ab41a810f822de5ed61318d"
+          "output_sha256": "8181aa72503fdddb821559e4e398f9e5090e473ca094893252444a08fb602b91",
+          "source_sha256": "4d9fca4ee476c7b1a0638407dd9bcd691cde8a405fc69561494410a8ac855c06"
         }
       }
     },
     "loop-discuss": {
-      "generator": "deepseek-v4.1-flash-1017",
+      "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "5243c34cdce78f13ed7e4930ae981ad1425240cf113983985967d3583039c099",
-          "source_sha256": "4154390e260cd04ec70436bdb0382a36a6c2457c130dbfc10ab324df6a86cc19"
+          "output_sha256": "e31aac314b03be7cbe48ba92a09196f595a9b3d2b47da143788ad68a8b94c374",
+          "source_sha256": "ec74aa1649a01757d6207e993349ed80b17a3e850db45f5706af2e9e51c7e719"
         }
       }
     },

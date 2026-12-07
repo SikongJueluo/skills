@@ -23,6 +23,8 @@ The edge of the endpoint usually hides in the unknown. Trying to reach it in one
 * **The discussion draft is only material**: earlier discussions or design drafts are not decisions. When cutting the minimum closed loop, actively subtract: pick out the non-core mechanisms and propose cutting or deferring them.
 
 * **Measure before pinning a number**: when Acceptance pins a threshold or expected value, run a throwaway probe first and fill in the measured number; if it cannot be measured yet, write an explicit placeholder instead of guessing. A guessed bound can be physically unreachable and costs a rework round.
+* **Keep the three sections consistent**: when Endpoint, Interface, and Acceptance describe the same object, their wording must agree — "synthetic frame" cannot become "None allowed" one section later. Reread all three before freezing; a self-contradicting contract turns straight into a blocking rework.
+* **Check solvability before tuning an algorithm**: when an interface involves numerical optimisation (IK, QP, calibration), probe solvability first — Jacobian rank, conditioning, singular configurations — before writing the iterative solver; damping parameters cannot rescue a singular configuration.
 ## Pacing
 
 1. **Survey first, but report only key facts**: investigate the code, docs, and host capabilities yourself; if background research is running, wait for it to come back before replying. Do not paste the full research report to the user. Distill only the **2 to 3 key facts that affect decisions**, and alongside them give the big circle in one sentence, a subtracted draft for this loop, and the **irreversible decision** that must be settled first, then stop.
@@ -66,3 +68,5 @@ Omit sections that do not apply, but the wrap-up and review must stay:
 ```
 
 This contract is the baseline `loop-iterate` reviews against; the review appends to the end of the same page.
+
+When implementation produces the real numbers for a threshold, direction or magnitude, write them back into this page's Acceptance **immediately** (with the measured value and how it was measured). That is a contract update, not a later relaxation; `loop-iterate` reviews against the new numbers.
