@@ -85,8 +85,8 @@
       "generator": "deepseek-v4.1-flash",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "8181aa72503fdddb821559e4e398f9e5090e473ca094893252444a08fb602b91",
-          "source_sha256": "4d9fca4ee476c7b1a0638407dd9bcd691cde8a405fc69561494410a8ac855c06"
+          "output_sha256": "af73bd2416bf9ee131a3ceee153ab5843f25d555aa4e5187df59e65713088417",
+          "source_sha256": "1e43a466064d6079966f7244f9b272b08a4151facbd8f571b7b81fb840208b1d"
         }
       }
     },
