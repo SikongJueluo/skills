@@ -91,11 +91,11 @@
       }
     },
     "loop-discuss": {
-      "generator": "deepseek-v4.1-flash",
+      "generator": "deepseek-v4.1-flash-1017",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "e31aac314b03be7cbe48ba92a09196f595a9b3d2b47da143788ad68a8b94c374",
-          "source_sha256": "ec74aa1649a01757d6207e993349ed80b17a3e850db45f5706af2e9e51c7e719"
+          "output_sha256": "1f3083c61fc0cc34e63563d7fbbd4a94b2942a17342f97578f3b2517718ccb24",
+          "source_sha256": "faa6507b3de765877b3ead77686338016e8de68c64249ad1477d20fee288e5ad"
         }
       }
     },

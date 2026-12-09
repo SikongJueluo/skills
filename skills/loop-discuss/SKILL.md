@@ -25,6 +25,7 @@ The edge of the endpoint usually hides in the unknown. Trying to reach it in one
 * **Measure before pinning a number**: when Acceptance pins a threshold or expected value, run a throwaway probe first and fill in the measured number; if it cannot be measured yet, write an explicit placeholder instead of guessing. A guessed bound can be physically unreachable and costs a rework round.
 * **Keep the three sections consistent**: when Endpoint, Interface, and Acceptance describe the same object, their wording must agree — "synthetic frame" cannot become "None allowed" one section later. Reread all three before freezing; a self-contradicting contract turns straight into a blocking rework.
 * **Check solvability before tuning an algorithm**: when an interface involves numerical optimisation (IK, QP, calibration), probe solvability first — Jacobian rank, conditioning, singular configurations — before writing the iterative solver; damping parameters cannot rescue a singular configuration.
+* **Default behaviour belongs in acceptance**: the contract's Acceptance must state what the user sees or gets by default after install or enablement — what is on by default, which configuration it needs, and how it degrades when a dependency is missing. Have the user confirm any irreversible default in one sentence before freezing, instead of discovering the mismatch during real-machine acceptance.
 ## Pacing
 
 1. **Survey first, but report only key facts**: investigate the code, docs, and host capabilities yourself; if background research is running, wait for it to come back before replying. Do not paste the full research report to the user. Distill only the **2 to 3 key facts that affect decisions**, and alongside them give the big circle in one sentence, a subtracted draft for this loop, and the **irreversible decision** that must be settled first, then stop.
@@ -60,6 +61,7 @@ Omit sections that do not apply, but the wrap-up and review must stay:
   - Command: <check command; include the repository-wide typecheck and lint — e.g. `pnpm typecheck` and `npx oxlint` — not only package-scoped ones>
   - Cases: <each input or scenario → expected assertion>
 - Manual: <reference works, core preferences, red lines, and how to verify>
+- Default behaviour: <what the user sees or gets by default after install or enablement, which configuration it needs, and how it degrades when a dependency is missing>
 
 ## Key path
 1. <core change and its self-check steps>
