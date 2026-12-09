@@ -81,30 +81,51 @@
         }
       }
     },
-    "jj-layer-edit": {
-      "generator": "deepseek-v4.1-flash",
+    "jujutsu": {
+      "generator": "gemini-4-neon",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "af73bd2416bf9ee131a3ceee153ab5843f25d555aa4e5187df59e65713088417",
-          "source_sha256": "1e43a466064d6079966f7244f9b272b08a4151facbd8f571b7b81fb840208b1d"
+          "output_sha256": "c7e8f579a2b8827f57709d67785208bd1a5c77eb17bab0681677cdc1be31779b",
+          "source_sha256": "58d404a1c0c18fda2c258959f9375f91d69db21c935ecbc0a39c61e31d6f0764"
+        },
+        "references/layer-edit.md": {
+          "output_sha256": "0552d997f3bc11a2a44bceac652b4ff095329909dc9616f07bf4178c3bd8ad6a",
+          "source_sha256": "e6456b409b53d5b6c4ecd441ce9f44315ae3c0309b6c674431ab57f39526d523"
+        },
+        "references/workspaces.md": {
+          "output_sha256": "7b59280620a6cd99b8456dc38bdbe9d95a4528c94d3697dd13777cc620e3135f",
+          "source_sha256": "e99a43ad50a65b70439ce87fd35f750bf4c5c26c8993abf74ea137dafe2eb6ac"
         }
       }
     },
     "loop-discuss": {
-      "generator": "deepseek-v4.1-flash-1017",
+      "generator": "gemini-4-neon",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "1f3083c61fc0cc34e63563d7fbbd4a94b2942a17342f97578f3b2517718ccb24",
-          "source_sha256": "faa6507b3de765877b3ead77686338016e8de68c64249ad1477d20fee288e5ad"
+          "output_sha256": "3822beafc884a93643eabfc94f77e6d2f85980225f5353c8f71f07ea9b4301f0",
+          "source_sha256": "502cdf5d524650756bdfd71e096326f3c46c8198b2c553fd0ab5b616152bb635"
         }
       }
     },
     "loop-iterate": {
-      "generator": "deepseek-v4.1-flash-1017",
+      "generator": "gemini-4-neon",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "044aabdc679acc15335f2d27fc649625b37716fb67d43ed1391d41d6d0281012",
-          "source_sha256": "3ec7dd680314f130f531aea538e59e419f92476a455309b1867849cb3976da0a"
+          "output_sha256": "bc92a6a8298b206c082be0365177618025ec2212b6193a667a32eff7ca9b964e",
+          "source_sha256": "7d113bd8f0914e21a5177cc35326b1ba1f6caad7dd544acbf1e47db83e4f6330"
+        }
+      }
+    },
+    "loop-research": {
+      "generator": "gemini-4-neon",
+      "translations": {
+        "SKILL.md": {
+          "output_sha256": "56814c56d8178183bb4054fd152b35c4e1404ea514734969649307a8209c151a",
+          "source_sha256": "1ac4b4a0af5afa59f6c1268c993ed421b4c0382830a9073e679ce4558a72180e"
+        },
+        "references/sources.md": {
+          "output_sha256": "23ef1d58b1eaf629cc0ea62a107be357d69f8273d30412b41ff58743005f9d91",
+          "source_sha256": "c447a1adfea6453603585423108e583eeb6559e2fcf0e731b47944c6c9ac6119"
         }
       }
     },

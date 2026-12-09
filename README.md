@@ -10,9 +10,10 @@ A small collection of reusable skills for coding agents.
 - [`frontend-slides`](skills/frontend-slides/SKILL.md) — Builds and revises fixed-stage 16:9 HTML presentations, converts PPTX to HTML, and guides PDF or editable-PPTX export.
 - [`jj-describe`](skills/jj-describe/SKILL.md) — Writes and applies concise, self-contained Conventional Commits descriptions to Jujutsu commits, on request or after completing a change.
 - [`jj-desc`](skills/jj-desc/SKILL.md) — Provides a user-invoked alias that starts a `jj-describe` session.
-- [`jj-layer-edit`](skills/jj-layer-edit/SKILL.md) — Checks and step order for editing an existing Jujutsu layer: the working-copy snapshot trap, large untracked files, single-writer discipline, verification and rollback.
-- [`loop-discuss`](skills/loop-discuss/SKILL.md) — Cuts a vague idea down to the current minimum closed loop, fixes its endpoint and acceptance, and emits a contract that can be followed as written. Covers only this loop, not the whole design.
+- [`jujutsu`](skills/jujutsu/SKILL.md) — Core Jujutsu (jj) workflows and non-interactive agent safety rules, with on-demand references for historical layer editing (snapshot trap, verification, rollback) and workspaces.
+- [`loop-discuss`](skills/loop-discuss/SKILL.md) — Cuts a vague idea down to an ambitious big circle and tight current minimum closed loop, focusing on working principle, irreversible decisions, and automation-first acceptance before writing a contract.
 - [`loop-iterate`](skills/loop-iterate/SKILL.md) — Reviews a finished loop against its contract, fixes the friction it exposed in the environment and tooling, and connects to the next loop's discussion.
+- [`loop-research`](skills/loop-research/SKILL.md) — Investigates libraries, CLIs, and configuration options against primary sources via a curated source directory, structured doc tools, and human portal fallback.
 - [`loop-teach`](skills/loop-teach/SKILL.md) — Teaches along motive, intuition, and abstraction, one layer per turn, so the human can carry it elsewhere instead of receiving one large dump.
 - [`refactor-ui`](skills/refactor-ui/SKILL.md) — Improves an existing UI or visual artifact from concrete feedback: diagnose the complaint, read design guidance on demand, make a bounded revision, and verify the original problem improved.
 - [`review-with-me`](skills/review-with-me/SKILL.md) — Curates load-bearing code into focused slices for collaborative human review.
