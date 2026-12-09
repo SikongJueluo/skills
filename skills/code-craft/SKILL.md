@@ -16,6 +16,8 @@ Read the project's rules (AGENTS.md, CLAUDE.md, docs, lint, tests) and the code 
 
 Investigate until the decision is settled, not until the repository is understood. When a question remains open, report that unknown rather than picking a contract and then defending it in code.
 
+Changing the shape of an error — a different type, a wrapper, a friendlier message — changes the guarantee every caller holds: the tests and docs that catch the old type belong in the same change, or a "skip when the precondition is missing" path decays into a failure. A gate should not enumerate the files it needs either — run the real precondition once and let it fail closed.
+
 Completion: for every guarantee you rely on or guard, you can name its source; the open questions that would change behavior are stated, not coded around.
 
 ## 2. Implement the current need

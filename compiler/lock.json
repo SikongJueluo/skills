@@ -10,11 +10,11 @@
       }
     },
     "code-craft": {
-      "generator": "deepseek-v4.1-flash",
+      "generator": "deepseek-v4.1-flash-1017",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "e44058cf25707c9ea2f0abafa4087807e3cc9525c32d06577318db114a789814",
-          "source_sha256": "deab06f667715529559a6dcf80165ca36e9eb62b54a18f8e75f55085caf24862"
+          "output_sha256": "a1766d6a8d786c9deabe796e45ab3af719dbcf7a3ce80585791154373fb172cd",
+          "source_sha256": "29e759e2948116498965f8458c7be5c6bd932551cc74cec1d77fbf88344cf201"
         },
         "references/standards.md": {
           "output_sha256": "2a15ec3594c8591f972d2f7c6bee9b4edaaa129820e4f1bedca50a596ca95aa6",
