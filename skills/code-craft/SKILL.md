@@ -26,6 +26,8 @@ Under the standards, write the simplest direct implementation that satisfies the
 
 Put the judgment into the shape of the code, not into a justification report or design notes.
 
+When one quantity is measured in two places — a coarse scan and a per-step check, a cached value and a recomputed one — exactly one of them decides. The other may explain and advise, nothing more. Two judges at different resolutions eventually fight, and the verdict turns into whichever finished first.
+
 Completion: every branch and abstraction you add has a reason in the present, and the diff holds nothing the requirement does not need.
 
 ## 3. Trim and verify
@@ -33,3 +35,9 @@ Completion: every branch and abstraction you add has a reason in the present, an
 Reread your own diff and hunt for code that exists to satisfy uncertainty rather than a requirement. Choose the clearer shape over the shorter one. Run the checks the project requires (format, lint, typecheck, tests) and know their result.
 
 Completion: the diff is one you would defend in review, and the verification result is known — or its absence is reported.
+
+## 4. Rework
+
+When review sends the same class of defect back a second time, decide whether something was missed or the cut was wrong. A repeating class means the cut is wrong: stop, refactor so the judgment lives in one place, delete the duplicate, and rerun the same acceptance. A third patch spends review rounds on design debt.
+
+Completion: after the rework the same class has one place left to change; if two consecutive rounds fixed the same class, the diff removes a judgment or a duplicate layer instead of adding another check.
