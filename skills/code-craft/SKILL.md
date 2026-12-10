@@ -28,6 +28,8 @@ Put the judgment into the shape of the code, not into a justification report or 
 
 When one quantity is measured in two places — a coarse scan and a per-step check, a cached value and a recomputed one — exactly one of them decides. The other may explain and advise, nothing more. Two judges at different resolutions eventually fight, and the verdict turns into whichever finished first.
 
+One parameter controls one thing. When it necessarily derives others — a duration deriving a frame count, a sampling density, a real speed — compute the derived values in code and check each of them; never let the nominal value stand in for the derived one. A nominal duration is not a real frame interval.
+
 Completion: every branch and abstraction you add has a reason in the present, and the diff holds nothing the requirement does not need.
 
 ## 3. Trim and verify

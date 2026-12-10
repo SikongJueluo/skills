@@ -13,8 +13,8 @@
       "generator": "deepseek-v4.1-flash-1017",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "017b867b54d96bccadebd3ab7a7e01b33c548378e51d79782cac5af90ee9fac0",
-          "source_sha256": "eea8124c813146dd74e350166029c258b93ee8a1eaab79f51e05ddab08fe3d1b"
+          "output_sha256": "3727e32b796f2ccb29361e3a504fc7bfab92ef0bcf6abbf1ec3c16597074d8d5",
+          "source_sha256": "672485486390e7c3db09fbee8b697de7be20e74d416239687e04094bf84d67f5"
         },
         "references/standards.md": {
           "output_sha256": "2a15ec3594c8591f972d2f7c6bee9b4edaaa129820e4f1bedca50a596ca95aa6",
