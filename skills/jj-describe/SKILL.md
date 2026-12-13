@@ -1,6 +1,6 @@
 ---
 name: jj-describe
-description: Write and apply concise, self-contained Conventional Commits descriptions for Jujutsu commits. Use when the user asks to describe a jj commit, and after finishing a cohesive code or documentation change in a jj repository whose current non-empty commit has no description. State what changed and why, with no context-only planning labels such as P0 or P1.
+description: Write and apply concise, self-contained Conventional Commits descriptions for Jujutsu commits. Use when the user asks to describe a jj commit, and after finishing a cohesive code or documentation change in a jj repository whose current non-empty commit has no description. State what changed and why, naming the code or behavior rather than context-only labels such as P0, P1, or loop identifiers.
 argument-hint: "[optional change_id | commit_id | revset, e.g. @, @-, llvznuql]"
 allowed-tools: Bash(jj *), Bash(git show *), Bash(git diff *), Bash(git log *)
 ---
@@ -43,6 +43,7 @@ Draft a Conventional Commits message (https://www.conventionalcommits.org/en/v1.
 - Header: `type(scope): summary` — lowercase, imperative, no trailing period. State **what** changed.
 - Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `style`, `build`, `ci`. Add `(scope)` when there is a clear module or path.
 - Make the message intelligible without the task conversation. Replace temporary planning labels (`P0`, `P1`, phase names, option letters) with the concrete behavior, problem, or constraint they represent.
+- Name the change, not the loop that produced it. `loop-2`, `loop 3`, "second round" and similar identifiers are private to the conversation that coined them: another loop reuses or collides with the same name, and a reader cannot tell what it points at. Take the scope from the code or path you changed; a loop skill's own directory name is a scope only when that skill is what you edited (`feat(loop-discuss): …`).
 - Body (**why**): one short paragraph recording the **decision** — the approach taken, and the constraint or trade-off that forced it, naming the alternative you rejected when one was genuinely in play. Write down what the diff cannot show, so a reader who never saw this task still understands the choice. Omit the body when the header already carries the reason.
 - Hold the why to **3 lines of at most 100 characters**, rewrapping the text to fit. When the decision does not fit, the layer is too big — split it instead of trimming or padding the reason.
 - List distinct changes one `-` bullet per change, each starting with an imperative verb (add, fix, remove, update, rename, extract, …), one line of at most 100 characters. The bullets carry the per-change detail; the why paragraph stays separate.
@@ -105,4 +106,4 @@ After all writes finish, run a single serial jj command containing every target 
 jj --no-pager log -r 'mrpyxtqq | ysxvxtlo | @' --no-graph
 ```
 
-Done means the command exits successfully, every target shows the description you intended, and each body respects the 3-line, 100-character bound. A divergence error is a failure: stop and report it, without cleanup mutations.
+Done means the command exits successfully, every target shows the description you intended, each body respects the 3-line, 100-character bound, and no description contains a planning label, loop instance identifier, or round identifier. A divergence error is a failure: stop and report it, without cleanup mutations.

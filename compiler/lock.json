@@ -73,11 +73,11 @@
       }
     },
     "jj-describe": {
-      "generator": "deepseek-v4.1-flash",
+      "generator": "deepseek-flash manual edit",
       "translations": {
         "SKILL.md": {
-          "output_sha256": "b17147c765e8edfa65d6a9709547f170d08df3391ae699e34e656130a7cda3fe",
-          "source_sha256": "bb743aebda7fe18dc1f295abec30f757419456c4af219093c1d924b101a89dc4"
+          "output_sha256": "d040398889c7dae0117a9326237851583c434879ab7ee6552c30ae3e6307c9db",
+          "source_sha256": "742ed22e15060ce511ab3306e9f63f6dc2ad9dbb9ce0c15b6126c3c60ce8b63f"
         }
       }
     },
